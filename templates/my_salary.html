@@ -1,0 +1,111 @@
+{% extends 'base_employee.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- Header -->
+    <h2 class="fw-bold mb-4">My Salary</h2>
+
+    <!-- ================= SUMMARY CARDS ================= -->
+    <div class="row mb-4">
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 text-center p-3">
+                <h6 class="text-muted">Total Salary</h6>
+                <h4 class="fw-bold text-primary">
+                    ₹{{ payrolls.0.salary|default:"0" }}
+                </h4>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 text-center p-3">
+                <h6 class="text-muted">Bonus</h6>
+                <h4 class="fw-bold text-success">
+                    ₹{{ payrolls.0.bonus|default:"0" }}
+                </h4>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 text-center p-3">
+                <h6 class="text-muted">Deductions</h6>
+                <h4 class="fw-bold text-danger">
+                    ₹{{ payrolls.0.deductions|default:"0" }}
+                </h4>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 text-center p-3">
+                <h6 class="text-muted">Net Salary</h6>
+                <h4 class="fw-bold text-dark">
+                    ₹{{ payrolls.0.net_salary|default:"0" }}
+                </h4>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ================= PAYROLL HISTORY ================= -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <h5 class="mb-3">Salary History</h5>
+
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Month</th>
+                        <th>Salary</th>
+                        <th>Bonus</th>
+                        <th>Deductions</th>
+                        <th>Net Salary</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    {% for p in payrolls %}
+                    <tr>
+                        <td>{{ p.month }}</td>
+
+                        <td class="text-primary fw-bold">
+                            ₹{{ p.salary }}
+                        </td>
+
+                        <td class="text-success">
+                            ₹{{ p.bonus }}
+                        </td>
+
+                        <td class="text-danger">
+                            ₹{{ p.deductions }}
+                        </td>
+
+                        <td class="fw-bold">
+                            ₹{{ p.net_salary }}
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">Paid</span>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            No salary records found
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

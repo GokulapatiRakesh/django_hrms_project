@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid mt-3 px-2 px-md-4">
+
+    <h4 class="mb-3">Leave Requests</h4>
+
+    <!-- ✅ Responsive Table -->
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark text-center">
+                <tr>
+                    <th>Employee</th>
+                    <th>Type</th>
+                    <th>Dates</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for l in leaves %}
+                <tr class="text-center text-md-start">
+
+                    <td>{{ l.employee.user.username }}</td>
+
+                    <td>{{ l.leave_type }}</td>
+
+                    <td>
+                        {{ l.start_date|date:"d M Y" }} <br>
+                        <small class="text-muted">to</small><br>
+                        {{ l.end_date|date:"d M Y" }}
+                    </td>
+
+                    <!-- ✅ Status Badge -->
+                    <td>
+                        {% if l.status == "Approved" %}
+                            <span class="badge bg-success">Approved</span>
+                        {% elif l.status == "Rejected" %}
+                            <span class="badge bg-danger">Rejected</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% endif %}
+                    </td>
+
+                    <!-- ✅ Actions -->
+                    <td style="min-width: 140px;">
+                        <div class="d-flex flex-column flex-md-row gap-1">
+
+                            <a href="/approve-leave/{{ l.id }}/"
+                               class="btn btn-success btn-sm">
+                                Approve
+                            </a>
+
+                            <a href="/reject-leave/{{ l.id }}/"
+                               class="btn btn-danger btn-sm">
+                                Reject
+                            </a>
+
+                        </div>
+                    </td>
+
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted">
+                        No leave requests found
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- ✅ Styling -->
+<style>
+    table th, table td {
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+
+    @media (max-width: 576px) {
+        h4 {
+            font-size: 16px;
+        }
+
+        .table {
+            font-size: 13px;
+        }
+    }
+</style>
+
+{% endblock %}

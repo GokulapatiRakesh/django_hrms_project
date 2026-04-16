@@ -1,0 +1,77 @@
+{% extends 'base_employee.html' %}
+
+{% block content %}
+<h4 class="mb-3">
+    Welcome, <span class="text-primary">{{ request.user.username }}</span>
+</h4>
+
+<div class="container mt-4">
+
+    <h2 class="fw-bold mb-4">Employee Dashboard</h2>
+
+    <!-- ================= SUMMARY CARDS ================= -->
+    <div class="row">
+
+        <!-- Attendance -->
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-0 text-center p-3">
+                <h6 class="text-muted">Today's Attendance</h6>
+
+                {% if today_attendance %}
+                    <p class="mb-1 text-success">Checked In</p>
+                {% else %}
+                    <p class="mb-1 text-danger">Not Marked</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Leaves -->
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-0 text-center p-3">
+                <h6 class="text-muted">Leaves</h6>
+                <h5>{{ total_leaves }}</h5>
+                <small class="text-warning">{{ pending_leaves }} Pending</small>
+            </div>
+        </div>
+
+        <!-- Salary -->
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-0 text-center p-3">
+                <h6 class="text-muted">Latest Salary</h6>
+                <h5 class="text-success">
+                    ₹{{ latest_salary.net_salary|default:"0" }}
+                </h5>
+            </div>
+        </div>
+
+        <!-- Documents -->
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-0 text-center p-3">
+                <h6 class="text-muted">Documents</h6>
+                <h5>{{ total_docs }}</h5>
+                <small class="text-warning">{{ pending_docs }} Pending</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= QUICK ACTIONS ================= -->
+    <div class="card shadow-sm border-0 mt-4">
+        <div class="card-body">
+
+            <h5 class="mb-3">Quick Actions</h5>
+
+            <div class="d-flex gap-3 flex-wrap">
+                <a href="{% url 'attendance' %}" class="btn btn-outline-primary">Attendance</a>
+                <a href="{% url 'apply_leave' %}" class="btn btn-outline-warning">Apply Leave</a>
+                <a href="{% url 'my_leaves' %}" class="btn btn-outline-info">My Leaves</a>
+                <a href="{% url 'my_salary' %}" class="btn btn-outline-success">Salary</a>
+                <a href="{% url 'upload_document' %}" class="btn btn-outline-dark">Upload Document</a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

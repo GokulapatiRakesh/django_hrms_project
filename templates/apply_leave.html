@@ -1,0 +1,99 @@
+{% extends 'base_employee.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4 fw-bold">Apply Leave</h2>
+
+    <div class="row">
+
+        <!-- ================= LEAVE FORM ================= -->
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+
+                    <h5 class="mb-3">Leave Request</h5>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <!-- Leave Type -->
+                        <div class="mb-3">
+                            <label class="form-label">Leave Type</label>
+                            <select name="leave_type" class="form-control" required>
+                                <option value="">Select Leave</option>
+                                <option value="Sick">Sick Leave</option>
+                                <option value="Casual">Casual Leave</option>
+                                <option value="Earned">Earned Leave</option>
+                            </select>
+                        </div>
+
+                        <!-- Dates -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Start Date</label>
+                                <input type="date" name="start_date" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">End Date</label>
+                                <input type="date" name="end_date" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <!-- Reason -->
+                        <div class="mb-3">
+                            <label class="form-label">Reason</label>
+                            <textarea name="reason" class="form-control" rows="4" placeholder="Enter reason..."></textarea>
+                        </div>
+
+                        <!-- Submit -->
+                        <button type="submit" class="btn btn-primary px-4">
+                            Apply Leave
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= LEAVE BALANCE ================= -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+
+                    <h5 class="mb-3">Leave Balance</h5>
+
+                    <div class="mb-3 p-3 bg-light rounded">
+                        <h6 class="text-muted">Sick Leave</h6>
+                        <h4 class="text-danger fw-bold">
+                            {{ leave_balance.sick }} days
+                        </h4>
+                    </div>
+
+                    <div class="mb-3 p-3 bg-light rounded">
+                        <h6 class="text-muted">Casual Leave</h6>
+                        <h4 class="text-warning fw-bold">
+                            {{ leave_balance.casual }} days
+                        </h4>
+                    </div>
+
+                    <div class="p-3 bg-light rounded">
+                        <h6 class="text-muted">Earned Leave</h6>
+                        <h4 class="text-success fw-bold">
+                            {{ leave_balance.earned }} days
+                        </h4>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

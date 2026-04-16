@@ -1,0 +1,76 @@
+{% extends 'base_employee.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Your Documents</h2>
+
+        <a href="{% url 'upload_document' %}" class="btn btn-primary">
+            + Upload Document
+        </a>
+    </div>
+
+    <!-- Document Cards -->
+    <div class="row">
+
+        {% for doc in documents %}
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+
+                    <!-- Top Section -->
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h5 class="mb-0">{{ doc.document_type }}</h5>
+
+                        <!-- Status Badge -->
+                        {% if doc.status == 'Approved' %}
+                            <span class="badge bg-success px-3 py-2">Approved</span>
+                        {% elif doc.status == 'Rejected' %}
+                            <span class="badge bg-danger px-3 py-2">Rejected</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark px-3 py-2">Pending</span>
+                        {% endif %}
+                    </div>
+
+                    <hr>
+
+                    <!-- File Info -->
+                    <p class="text-muted small">
+                        Uploaded file available for viewing
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex gap-2">
+                        <a href="{{ doc.file.url }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                            View
+                        </a>
+
+                        <a href="{{ doc.file.url }}" download class="btn btn-outline-success btn-sm">
+                            Download
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        {% empty %}
+
+        <!-- Empty State -->
+        <div class="text-center mt-5">
+            <h5 class="text-muted">No documents uploaded</h5>
+            <a href="{% url 'upload_document' %}" class="btn btn-primary mt-3">
+                Upload Your First Document
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

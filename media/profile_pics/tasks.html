@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasks | Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    background-color: #f1f5f9;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #1e293b;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar h2 {
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    color: #cbd5f5;
+    text-decoration: none;
+    margin: 15px 0;
+}
+
+.sidebar a:hover {
+    color: white;
+}
+
+/* Main */
+.main {
+    flex: 1;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.card h3 {
+    font-size: 14px;
+    color: gray;
+}
+
+.card p {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Button */
+.btn {
+    padding: 10px 15px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Table */
+table {
+    width: 100%;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+}
+
+th {
+    background: #e2e8f0;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+/* Status */
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.completed {
+    background: #22c55e;
+    color: white;
+}
+
+.pending {
+    background: #f59e0b;
+    color: white;
+}
+
+.inprogress {
+    background: #3b82f6;
+    color: white;
+}
+
+/* Priority */
+.high { color: red; font-weight: bold; }
+.medium { color: orange; }
+.low { color: green; }
+
+/* Popup */
+.popup {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+}
+
+.popup input, .popup select {
+    width: 100%;
+    margin: 10px 0;
+    padding: 8px;
+}
+
+.actions button {
+    margin-right: 5px;
+    padding: 5px 8px;
+    border: none;
+    cursor: pointer;
+}
+
+.delete {
+    background: red;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>Team Lead</h2>
+    <ul>
+        <li><a href="./index.html">🏠 Dashboard</a></li>
+        <li><a href="./my-team.html">👥 My Team</a></li>
+        <li><a href="./tasks.html">📌 Tasks</a></li>
+        <li><a href="./attendance.html">📅 Attendance</a></li>
+        <li><a href="./leave-requests.html">📝 Leave Requests</a></li>
+        <li><a href="./documents.html">📁 Documents</a></li>
+        <li><a href="./notifications.html">🔔 Notifications</a></li>
+    </ul>
+</div>
+
+<div class="main">
+
+<div class="header">
+    <h2>Task Management</h2>
+    <button class="btn" onclick="openPopup()">+ Assign Task</button>
+</div>
+
+<div class="cards">
+    <div class="card"><h3>Total Tasks</h3><p id="total">5</p></div>
+    <div class="card"><h3>Completed</h3><p id="completed">2</p></div>
+    <div class="card"><h3>Pending</h3><p id="pending">2</p></div>
+    <div class="card"><h3>In Progress</h3><p id="progress">1</p></div>
+</div>
+
+<table id="taskTable">
+<tr>
+    <th>ID</th><th>Employee</th><th>Task</th>
+    <th>Deadline</th><th>Priority</th><th>Status</th><th>Action</th>
+</tr>
+</table>
+
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+<div class="popup-content">
+    <h3>Add Task</h3>
+    <input type="text" id="emp" placeholder="Employee">
+    <input type="text" id="task" placeholder="Task Name">
+    <input type="date" id="date">
+    <select id="priority">
+        <option>High</option>
+        <option>Medium</option>
+        <option>Low</option>
+    </select>
+    <select id="status">
+        <option>Pending</option>
+        <option>In Progress</option>
+        <option>Completed</option>
+    </select>
+    <button class="btn" onclick="addTask()">Add</button>
+</div>
+</div>
+
+<script>
+let count = 105;
+
+function openPopup(){
+    document.getElementById("popup").style.display="flex";
+}
+
+function addTask(){
+    let emp = document.getElementById("emp").value;
+    let task = document.getElementById("task").value;
+    let date = document.getElementById("date").value;
+    let priority = document.getElementById("priority").value;
+    let status = document.getElementById("status").value;
+
+    count++;
+    let row = `<tr>
+        <td>T${count}</td>
+        <td>${emp}</td>
+        <td>${task}</td>
+        <td>${date}</td>
+        <td class="${priority.toLowerCase()}">${priority}</td>
+        <td><span class="status ${status.replace(" ","").toLowerCase()}">${status}</span></td>
+        <td class="actions"><button class="delete" onclick="this.parentElement.parentElement.remove();updateCounts()">Delete</button></td>
+    </tr>`;
+
+    document.getElementById("taskTable").innerHTML += row;
+
+    document.getElementById("popup").style.display="none";
+
+    updateCounts();
+}
+
+function updateCounts(){
+    let rows = document.querySelectorAll("#taskTable tr").length - 1;
+    document.getElementById("total").innerText = rows;
+}
+</script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<h2>Upload Document</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>Document Type:</label>
+    <select name="document_type">
+        <option value="Aadhar">Aadhar</option>
+        <option value="Resume">Resume</option>
+        <option value="Certificate">Certificate</option>
+    </select><br><br>
+
+    <label>Select File:</label>
+    <input type="file" name="file" required><br><br>
+
+    <button type="submit">Upload</button>
+</form>

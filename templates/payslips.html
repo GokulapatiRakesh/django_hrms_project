@@ -1,0 +1,104 @@
+<!-- {% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-0">My Payslips</h2>
+            <small class="text-muted">View and download your salary slips</small>
+        </div>
+        <span class="badge bg-gradient bg-success px-3 py-2 rounded-pill">
+            Employee Portal
+        </span>
+    </div>
+
+    <!-- Card -->
+    <div class="card shadow border-0 rounded-4">
+
+        <div class="card-body">
+
+            {% if payslips %}
+
+            <div class="table-responsive">
+                <table class="table align-middle text-center">
+
+                    <!-- Table Head -->
+                    <thead class="bg-dark text-white">
+                        <tr>
+                            <th>#</th>
+                            <th>Month</th>
+                            <th>Year</th>
+                            <th>Status</th>
+                            <th>Download</th>
+                        </tr>
+                    </thead>
+
+                    <!-- Table Body -->
+                    <tbody>
+                        {% for p in payslips %}
+                        <tr class="hover-row">
+                            <td>{{ forloop.counter }}</td>
+
+                            <td class="fw-semibold text-primary">
+                                {{ p.month }}
+                            </td>
+
+                            <td>{{ p.year }}</td>
+
+                            <!-- Status -->
+                            <td>
+                                <span class="badge bg-success px-3 py-2">
+                                    ✔ Available
+                                </span>
+                            </td>
+
+                            <!-- Download -->
+                            <td>
+                                <a href="{% url 'download_payslip' p.id %}"
+                                   class="btn btn-primary btn-sm rounded-pill px-3">
+                                    ⬇ Download
+                                </a>
+                            </td>
+
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+            {% else %}
+
+            <!-- Empty State -->
+            <div class="text-center py-5">
+                <h5 class="text-muted">No Payslips Found</h5>
+                <p class="text-muted">Your payslips will appear here once generated.</p>
+            </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Extra Styling -->
+<style>
+    .hover-row:hover {
+        background-color: #f8f9fa;
+        transition: 0.3s;
+    }
+
+    .card {
+        background: #ffffff;
+    }
+
+    .bg-gradient {
+        background: linear-gradient(45deg, #28a745, #20c997);
+    }
+</style>
+
+{% endblock %} -->

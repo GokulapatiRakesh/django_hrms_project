@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid mt-3 px-2 px-md-4">
+
+    <h4 class="mb-3">Employee List</h4>
+
+    <a href="/add-employee/" class="btn btn-primary mb-3">
+        + Add Employee
+    </a>
+
+    <!-- ✅ RESPONSIVE TABLE WRAPPER -->
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark text-center">
+                <tr>
+                    <th>Profile</th>
+                    <th>Username</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Phone</th>
+                    <th>Emp ID</th>
+                    <th>DOJ</th>
+                    <th>Gender</th>
+                    <th>Razorpay</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for emp in employees %}
+                <tr class="text-center text-md-start">
+
+                    <!-- Profile -->
+                    <td>
+                        {% if emp.profile_pic %}
+                            <img src="{{ emp.profile_pic.url }}" 
+                                 width="40" height="40"
+                                 class="rounded-circle"
+                                 style="object-fit: cover;">
+                        {% else %}
+                            <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                                 width="40" height="40"
+                                 class="rounded-circle">
+                        {% endif %}
+                    </td>
+
+                    <td>{{ emp.user.username }}</td>
+                    <td>{{ emp.department }}</td>
+                    <td>{{ emp.designation }}</td>
+                    <td>{{ emp.phone }}</td>
+
+                    <td>{{ emp.emp_id|default:"-" }}</td>
+                    <td>{{ emp.date_of_joining|date:"d M Y"|default:"-" }}</td>
+                    <td>{{ emp.gender|default:"-" }}</td>
+
+                    <!-- Razorpay -->
+                    <td style="min-width: 150px;">
+                        <small>
+                            {{ emp.razorpay_contact|default:"-" }} <br>
+                            {{ emp.razorpay_fund_account|default:"-" }}
+                        </small>
+                    </td>
+
+                    <!-- Actions -->
+                    <td style="min-width: 140px;">
+                        <div class="d-flex flex-column flex-md-row gap-1">
+
+                            <a href="/edit-employee/{{ emp.id }}/"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <a href="/delete-employee/{{ emp.id }}/"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Are you sure?')">
+                                Delete
+                            </a>
+
+                            <a href="{% url 'generate_payslip' emp.id %}"
+                               class="btn btn-info btn-sm">
+                                Payslip
+                            </a>
+
+                        </div>
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

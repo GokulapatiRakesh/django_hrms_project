@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <div class="card shadow p-4">
+
+        <h2 class="mb-4">Edit Employee</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Username (readonly) -->
+            <div class="mb-3">
+                <label>Username</label>
+                <input type="text" value="{{ emp.user.username }}" class="form-control" disabled>
+            </div>
+
+            <!-- Emp ID -->
+            <div class="mb-3">
+                <label>Emp ID</label>
+                <input type="text" name="emp_id" value="{{ emp.emp_id }}" class="form-control">
+            </div>
+
+            <!-- Department -->
+            <div class="mb-3">
+                <label>Department</label>
+                <input type="text" name="department" value="{{ emp.department }}" class="form-control">
+            </div>
+
+            <!-- Designation -->
+            <div class="mb-3">
+                <label>Designation</label>
+                <input type="text" name="designation" value="{{ emp.designation }}" class="form-control">
+            </div>
+
+            <!-- Date of Joining -->
+            <div class="mb-3">
+                <label>Date of Joining</label>
+                <input type="date" name="date_of_joining"
+                       value="{{ emp.date_of_joining|date:'Y-m-d' }}"
+                       class="form-control">
+            </div>
+
+            <!-- Gender -->
+            <div class="mb-3">
+                <label>Gender</label>
+                <select name="gender" class="form-control">
+                    <option value="">-- Select --</option>
+                    <option {% if emp.gender == "Male" %}selected{% endif %}>Male</option>
+                    <option {% if emp.gender == "Female" %}selected{% endif %}>Female</option>
+                </select>
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-3">
+                <label>Phone</label>
+                <input type="text" name="phone" value="{{ emp.phone }}" class="form-control">
+            </div>
+
+            <!-- Razorpay Contact -->
+            <div class="mb-3">
+                <label>Razorpay Contact</label>
+                <input type="text" name="razorpay_contact" value="{{ emp.razorpay_contact }}" class="form-control">
+            </div>
+
+            <!-- Razorpay Fund Account -->
+            <div class="mb-3">
+                <label>Razorpay Fund Account</label>
+                <input type="text" name="razorpay_fund_account" value="{{ emp.razorpay_fund_account }}" class="form-control">
+            </div>
+
+            <!-- Profile Picture -->
+            <div class="mb-3">
+                <label>Profile Picture</label><br>
+
+                {% if emp.profile_pic %}
+                    <img src="{{ emp.profile_pic.url }}" width="60" height="60" class="mb-2" style="border-radius:50%;">
+                {% endif %}
+
+                <input type="file" name="profile_pic" class="form-control">
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-success w-100">
+                Update Employee
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

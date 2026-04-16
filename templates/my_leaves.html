@@ -1,0 +1,78 @@
+{% extends 'base_employee.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">My Leaves</h2>
+
+        <a href="{% url 'apply_leave' %}" class="btn btn-primary">
+            + Apply Leave
+        </a>
+    </div>
+
+    <!-- Leave Cards -->
+    <div class="row">
+
+        {% for leave in leaves %}
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+
+                    <!-- Top Section -->
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h5 class="mb-0">{{ leave.leave_type }} Leave</h5>
+
+                        <!-- Status Badge -->
+                        {% if leave.status == 'Approved' %}
+                            <span class="badge bg-success px-3 py-2">Approved</span>
+                        {% elif leave.status == 'Rejected' %}
+                            <span class="badge bg-danger px-3 py-2">Rejected</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark px-3 py-2">Pending</span>
+                        {% endif %}
+                    </div>
+
+                    <hr>
+
+                    <!-- Leave Details -->
+                    <p class="mb-1">
+                        <strong>From:</strong> {{ leave.start_date }}
+                    </p>
+
+                    <p class="mb-1">
+                        <strong>To:</strong> {{ leave.end_date }}
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Days:</strong>
+                        {{ leave.end_date|date:"U"|add:"-leave.start_date|date:'U'" }}
+                    </p>
+
+                    <!-- Reason -->
+                    <p class="text-muted small">
+                        {{ leave.reason|truncatechars:80 }}
+                    </p>
+
+                </div>
+            </div>
+        </div>
+        {% empty %}
+
+        <!-- Empty State -->
+        <div class="text-center mt-5">
+            <h5 class="text-muted">No leaves applied yet</h5>
+            <a href="{% url 'apply_leave' %}" class="btn btn-primary mt-3">
+                Apply Your First Leave
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f1f5f9;
+        }
+
+        .profile-card {
+            max-width: 600px;
+            margin: 40px auto;
+            border-radius: 12px;
+        }
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card shadow p-4 profile-card">
+
+        <h3 class="text-center mb-3">My Profile</h3>
+
+        <!-- PROFILE IMAGE -->
+        <div class="text-center mb-3">
+            {% if emp.profile_pic %}
+                <img src="{{ emp.profile_pic.url }}" class="profile-img">
+            {% else %}
+                <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="profile-img">
+            {% endif %}
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <h5 class="mb-3">Basic Details</h5>
+
+            <!-- 🔒 READ ONLY -->
+            <div class="mb-3">
+                <label>Emp ID</label>
+                <input type="text" value="{{ emp.emp_id }}" class="form-control" readonly>
+            </div>
+
+            <div class="mb-3">
+                <label>Department</label>
+                <input type="text" value="{{ emp.department }}" class="form-control" readonly>
+            </div>
+
+            <div class="mb-3">
+                <label>Designation</label>
+                <input type="text" value="{{ emp.designation }}" class="form-control" readonly>
+            </div>
+
+            <div class="mb-3">
+                <label>Date of Joining</label>
+                <input type="text" value="{{ emp.date_of_joining }}" class="form-control" readonly>
+            </div>
+
+            <div class="mb-3">
+                <label>Gender</label>
+                <input type="text" value="{{ emp.gender }}" class="form-control" readonly>
+            </div>
+
+            <hr>
+
+            <h5 class="mb-3">Update Details</h5>
+
+            <!-- ✏️ EDITABLE -->
+            <div class="mb-3">
+                <label>Phone</label>
+                <input type="text" name="phone" value="{{ emp.phone }}" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label>Razorpay Contact</label>
+                <input type="text" name="razorpay_contact" value="{{ emp.razorpay_contact }}" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label>Razorpay Fund Account</label>
+                <input type="text" name="razorpay_fund_account" value="{{ emp.razorpay_fund_account }}" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label>Profile Picture</label>
+                <input type="file" name="profile_pic" class="form-control">
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Update Profile
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

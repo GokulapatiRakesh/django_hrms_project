@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid mt-3 px-2 px-md-4">
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+
+            <div class="card border-0 shadow-sm">
+
+                <!-- Header -->
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Add Payroll</h5>
+                </div>
+
+                <!-- Body -->
+                <div class="card-body p-3 p-md-4">
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="row g-3">
+
+                            <!-- Employee -->
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">Employee</label>
+                                <select name="user" class="form-select">
+                                    {% for user in users %}
+                                    <option value="{{ user.id }}">{{ user.username }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <!-- Month -->
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">Month</label>
+                                <input type="text" name="month"
+                                       class="form-control"
+                                       placeholder="April 2026">
+                            </div>
+
+                            <!-- Salary -->
+                            <div class="col-12 col-sm-6 col-md-4">
+                                <label class="form-label">Salary</label>
+                                <input type="number" name="salary"
+                                       class="form-control"
+                                       placeholder="Enter salary">
+                            </div>
+
+                            <!-- Bonus -->
+                            <div class="col-12 col-sm-6 col-md-4">
+                                <label class="form-label">Bonus</label>
+                                <input type="number" name="bonus"
+                                       class="form-control"
+                                       placeholder="Optional">
+                            </div>
+
+                            <!-- Deductions -->
+                            <div class="col-12 col-sm-6 col-md-4">
+                                <label class="form-label">Deductions</label>
+                                <input type="number" name="deductions"
+                                       class="form-control"
+                                       placeholder="Optional">
+                            </div>
+
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-end mt-4">
+                            <button type="submit"
+                                    class="btn btn-primary w-100 w-md-auto px-4">
+                                Save Payroll
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- ✅ Styling -->
+<style>
+    /* Mobile improvements */
+    @media (max-width: 576px) {
+
+        .card-body {
+            padding: 15px !important;
+        }
+
+        h5 {
+            font-size: 16px;
+        }
+
+        .form-label {
+            font-size: 14px;
+        }
+    }
+</style>
+
+{% endblock %}
